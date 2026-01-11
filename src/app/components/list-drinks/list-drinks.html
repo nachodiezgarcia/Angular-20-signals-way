@@ -1,0 +1,7 @@
+<div class="card-layout" id="cardLayout">
+  @for(drink of drinks(); track drink.id){
+    <app-item-drinks [drink]="drink"/>
+  }@empty{
+    <h1>There are no drinks</h1>
+  }
+</div>

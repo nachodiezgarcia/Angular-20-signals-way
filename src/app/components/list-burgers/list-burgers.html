@@ -1,0 +1,7 @@
+<div class="card-layout" id="cardLayout">
+  @for(burger of burgers(); track burger.id){
+    <app-item-burgers (newBurgerCardChange)="newBurgerCardEvent($event)" [burger]="burger"/>
+  }@empty{
+    <h1>There are no burgers</h1>
+  }
+</div>

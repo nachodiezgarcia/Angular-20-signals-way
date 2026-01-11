@@ -1,0 +1,31 @@
+<div class="restaurant">
+    <main>
+        <app-list-burgers [burgers]="listBurgers" (newBurgerCardChange)="newBurgerCardEvent($event)"></app-list-burgers>
+        <app-list-drinks [drinks]="listDrinks"></app-list-drinks>
+    </main>
+    <aside class="product-list" id="productList">
+        <header>
+            <p></p>
+            <p>Name</p>
+            <p>Size</p>
+            <p>Price</p>
+            <p>Price With VAT</p>
+            <p>Quantity</p>
+        </header>
+        <app-list-burgers-cards></app-list-burgers-cards>
+        <ul id="productsInCart"></ul>
+        <div class="total-pay">
+            <div class="total-wrapper">
+                <h3>Total:</h3>
+                <span> <span id="totalPrice">0.00</span>€ </span>
+            </div>
+            <div class="total-vat-wrapper">
+                <h3>Total with VAT:</h3>
+                <span> <span id="totalPriceVat">0.00</span>€ </span>
+            </div>
+            <div class="checkout-button" onclick="location.reload()">
+                <i class="fa-solid fa-credit-card"></i> Checkout
+            </div>
+        </div>
+    </aside>
+</div>

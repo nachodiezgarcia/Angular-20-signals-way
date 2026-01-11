@@ -1,0 +1,65 @@
+<div class="card">
+  @if(!burger().gluten){
+  <img src="/images/glutenfreestamp.png" alt="Gluten Free Stamp" class="stamp" />
+  } @if(burger().vegetarian){
+  <img src="/images/vegetarianstamp.png" alt="Vegetarian Stamp" class="stamp" />
+  }
+  <img [src]="burger().image" alt="Image of a {{ burger().name }}" />
+  <div class="product-data">
+    <h2>{{ burger().name }}</h2>
+    <div class="size-and-price">
+      <div class="menu-size">
+        <p>Menu Size:</p>
+        <span class="menu-option-wrapper">
+          <input
+            type="radio"
+            id="menuSizeS-{{ burger().id }}"
+            name="size-{{ burger().id }}"
+            value="SMALL"
+            [checked]="selectedSize() === Size.SMALL"
+            (change)="selectedSize.set(Size.SMALL)"
+          />
+          <label for="menuSizeS-{{ burger().id }}">S</label>
+        </span>
+        <span class="menu-option-wrapper">
+          <input
+            type="radio"
+            id="menuSizeM"
+            name="size-{{ burger().id }}"
+            value="NORMAL"
+            [checked]="selectedSize() === Size.NORMAL"
+            (change)="selectedSize.set(Size.NORMAL)"
+          />
+          <label for="menuSizeM-{{ burger().id }}">M</label>
+        </span>
+        <span class="menu-option-wrapper">
+          <input
+            type="radio"
+            id="menuSizeL-{{ burger().id }}"
+            name="size-{{ burger().id }}"
+            value="LARGE"
+            [checked]="selectedSize() === Size.LARGE"
+            (change)="selectedSize.set(Size.LARGE)"
+          />
+          <label for="menuSizeL-{{ burger().id }}">L</label>
+        </span>
+      </div>
+      <p class="price">
+        Base Price:
+        <span>{{ burger().price.toFixed(2) }}€</span>
+      </p>
+    </div>
+    <div class="ingredients">
+      <span>Ingredients:</span>
+      {{ ingredientFormated() }}
+    </div>
+    <div
+      (click)="newBurgerCardEvent()"
+      class="add-to-list-button"
+      id="addButton"
+      data-id="{{ burger().id }}"
+    >
+      <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+    </div>
+  </div>
+</div>
